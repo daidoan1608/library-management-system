@@ -1,0 +1,314 @@
+:root {
+    --app-primary: #1f4e79;
+    --app-primary-dark: #163a5c;
+    --admin-sidebar-bg: #111c2d;
+    --admin-sidebar-hover: #1d2d44;
+    --admin-accent: #3b82f6;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+/* ===== Public / Reader Layout ===== */
+.app-navbar {
+    background: linear-gradient(90deg, var(--app-primary-dark), var(--app-primary));
+}
+
+.app-navbar .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid #ffc107;
+}
+
+.page-title {
+    font-weight: 600;
+    color: var(--app-primary-dark);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+/* ===== Admin / Librarian Console Layout ===== */
+.admin-login-body {
+    background: radial-gradient(circle at top left, #1e3a5f, #0f172a 65%);
+}
+
+.admin-login-card {
+    max-width: 420px;
+    border-radius: 14px;
+}
+
+.admin-body {
+    background: #eef2f6;
+}
+
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    --bs-offcanvas-bg: var(--admin-sidebar-bg);
+    --bs-offcanvas-color: #e2e8f0;
+    --bs-offcanvas-width: 260px;
+    width: 260px;
+    flex-shrink: 0;
+    background-color: var(--admin-sidebar-bg) !important;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 992px) {
+    .admin-sidebar.offcanvas-lg {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        visibility: visible;
+        transform: none;
+        background-color: var(--admin-sidebar-bg) !important;
+        border-right: 1px solid rgba(255, 255, 255, .08);
+    }
+}
+
+.admin-sidebar-header {
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--admin-accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.admin-nav {
+    padding: .75rem;
+    overflow-y: auto;
+}
+
+.admin-nav-section {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #94a3b8;
+    padding: .9rem .75rem .35rem;
+    font-weight: 600;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .6rem .85rem;
+    margin-bottom: .15rem;
+    border-radius: 8px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: .92rem;
+    transition: background .15s, color .15s;
+}
+
+.admin-nav-link:hover {
+    background: var(--admin-sidebar-hover);
+    color: #fff;
+}
+
+.admin-nav-link.active {
+    background: var(--admin-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+.admin-sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: .75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+/* ===== Avatars ===== */
+.avatar-xs, .avatar-sm, .avatar-md, .avatar-lg {
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-xs { width: 28px; height: 28px; }
+.avatar-sm { width: 36px; height: 36px; }
+.avatar-md { width: 44px; height: 44px; }
+.avatar-lg { width: 112px; height: 112px; border: 3px solid #e2e8f0; }
+
+.avatar-fallback {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* ===== Book Cards & Gallery ===== */
+.book-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+}
+
+.book-cover {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2c6ea5, #1f4e79);
+    position: relative;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-cover.large {
+    height: 360px;
+    font-size: 6rem;
+    border-radius: .5rem;
+}
+
+.book-thumb {
+    width: 44px;
+    height: 58px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.gallery-main-img {
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    background: #f8fafc;
+    border-radius: .5rem;
+}
+
+.gallery-thumb {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: .7;
+    transition: opacity .15s, border-color .15s;
+}
+
+.gallery-thumb:hover, .gallery-thumb.active {
+    opacity: 1;
+    border-color: var(--app-primary);
+}
+
+.manage-img-card {
+    width: 150px;
+}
+
+.manage-img-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px 6px 0 0;
+}
+
+/* ===== Stats & Misc ===== */
+.stat-card .stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.auth-card {
+    max-width: 440px;
+    margin: 2rem auto;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.error-code {
+    font-size: 6rem;
+    font-weight: 800;
+    color: #dc3545;
+    line-height: 1;
+}
+
+/* Fix <select> height & duplicate native arrow on modern Chromium/WebView */
+select.form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+select.form-select::picker-icon {
+    display: none !important;
+}
+
+select.form-select-lg {
+    height: 48px;
+    line-height: 1.5;
+}

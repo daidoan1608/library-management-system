@@ -1,0 +1,18 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+uploads/
+LibraryManagement/uploads/
+publish/
+TestResults/
+
+### IDE ###
+.idea/
+.vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
+*.log

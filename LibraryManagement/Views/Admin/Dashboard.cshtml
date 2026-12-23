@@ -1,0 +1,136 @@
+@model LibraryManagement.Controllers.AdminDashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard - Admin";
+    var stats = Model.Stats;
+    var topBooks = Model.TopBooks;
+}
+<section>
+    <h3 class="page-title mb-4"><i class="bi bi-speedometer2"></i> Dashboard thống kê</h3>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-journals"></i></div>
+                    <div>
+                        <div class="text-muted small">Tổng đầu sách</div>
+                        <div class="stat-value" id="stat-total-titles">@stats.TotalTitles</div>
+                        <div class="small text-muted">@stats.TotalCopies cuốn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-bookshelf"></i></div>
+                    <div>
+                        <div class="text-muted small">Tổng số cuốn đang còn</div>
+                        <div class="stat-value" id="stat-available">@stats.AvailableCopies</div>
+                        <div class="small text-muted">sẵn sàng cho mượn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-journal-arrow-up"></i></div>
+                    <div>
+                        <div class="text-muted small">Số phiếu đang mượn</div>
+                        <div class="stat-value" id="stat-borrowing">@stats.BorrowingCount</div>
+                        <div class="small text-muted">trạng thái Đang mượn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle"></i></div>
+                    <div>
+                        <div class="text-muted small">Số phiếu quá hạn</div>
+                        <div class="stat-value text-danger" id="stat-overdue">@stats.OverdueCount</div>
+                        <div class="small text-muted">trạng thái Quá hạn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (stats.PendingCount > 0)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-hourglass-split"></i>
+            Có <strong>@stats.PendingCount</strong> phiếu đặt mượn đang chờ Thủ thư/Admin xác nhận.
+            <a href="/manage/borrows?status=PENDING" class="alert-link">Xem &amp; duyệt ngay</a>
+        </div>
+    }
+
+    @if (stats.PendingOverdueCount > 0)
+    {
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle"></i>
+            Có <strong>@stats.PendingOverdueCount</strong> phiếu đã quá hạn nhưng chưa được đồng bộ trạng thái.
+            <a href="/manage/reports/overdue" class="alert-link">Đi tới danh sách quá hạn</a>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-header bg-white fw-semibold"><i class="bi bi-trophy text-warning"></i> Top 5 sách được mượn nhiều nhất</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th style="width:60px">Hạng</th>
+                            <th>Tên sách</th>
+                            <th>Tác giả</th>
+                            <th class="text-end">Lượt mượn</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @for (var i = 0; i < topBooks.Count; i++)
+                        {
+                            var b = topBooks[i];
+                            <tr>
+                                <td>
+                                    <span class="badge rounded-pill @(i == 0 ? "bg-warning text-dark" : "bg-secondary")">@(i + 1)</span>
+                                </td>
+                                <td><a href="/manage/books/@b.BookId/edit">@b.Title</a></td>
+                                <td>@b.Author</td>
+                                <td class="text-end fw-semibold">@b.BorrowCount</td>
+                            </tr>
+                        }
+                        @if (topBooks.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">Chưa có dữ liệu mượn sách</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header bg-white fw-semibold"><i class="bi bi-people"></i> Người dùng</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        Độc giả <span class="fw-semibold">@stats.UserCount</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        Thủ thư <span class="fw-semibold">@stats.LibrarianCount</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        Số cuốn đang cho mượn
+                        <span class="fw-semibold">@(stats.TotalCopies - stats.AvailableCopies)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

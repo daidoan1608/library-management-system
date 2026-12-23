@@ -1,0 +1,180 @@
+@model BookForm
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sách - Thêm/Sửa";
+    var categories = ViewData["Categories"] as List<Category> ?? new List<Category>();
+    var existingImages = ViewData["ExistingImages"] as List<BookImage> ?? new List<BookImage>();
+    bool HasError(string key) => ViewData.ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0;
+}
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="page-title mb-0">@(Model.Id == null ? "Thêm sách mới" : "Sửa thông tin sách")</h3>
+        <a href="/manage/books" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Quay lại</a>
+    </div>
+
+    <div class="card mb-4" style="max-width: 920px">
+        <div class="card-body">
+            <form action="/manage/books/save" method="post" enctype="multipart/form-data" novalidate>
+                @Html.AntiForgeryToken()
+                @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                {
+                    <div>
+                        @foreach (var err in ViewData.ModelState[string.Empty]!.Errors)
+                        {
+                            <div class="alert alert-danger py-2">@err.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <input type="hidden" asp-for="Id">
+                <input type="hidden" asp-for="BorrowedQuantity">
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Tên sách <span class="text-danger">*</span></label>
+                        <input type="text" asp-for="Title" class="form-control @(HasError(nameof(BookForm.Title)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Title" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Thể loại <span class="text-danger">*</span></label>
+                        <select asp-for="CategoryId"
+                                asp-items="@(new Microsoft.AspNetCore.Mvc.Rendering.SelectList(categories, nameof(Category.Id), nameof(Category.Name)))"
+                                class="form-select @(HasError(nameof(BookForm.CategoryId)) ? "is-invalid" : "")">
+                            <option value="">-- Chọn thể loại --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tác giả <span class="text-danger">*</span></label>
+                        <input type="text" asp-for="Author" class="form-control @(HasError(nameof(BookForm.Author)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Author" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Nhà xuất bản</label>
+                        <input type="text" asp-for="Publisher" class="form-control @(HasError(nameof(BookForm.Publisher)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Publisher" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Năm XB</label>
+                        <input type="number" asp-for="PublishYear" class="form-control @(HasError(nameof(BookForm.PublishYear)) ? "is-invalid" : "")">
+                        <span asp-validation-for="PublishYear" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Mã ISBN</label>
+                        <input type="text" asp-for="Isbn" class="form-control @(HasError(nameof(BookForm.Isbn)) ? "is-invalid" : "")" placeholder="VD: 978-604-2-18201-0">
+                        <span asp-validation-for="Isbn" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Vị trí kệ sách</label>
+                        <input type="text" asp-for="ShelfLocation" class="form-control @(HasError(nameof(BookForm.ShelfLocation)) ? "is-invalid" : "")" placeholder="VD: Kệ A1-01">
+                        <span asp-validation-for="ShelfLocation" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tổng số lượng <span class="text-danger">*</span></label>
+                        <input type="number" min="1" asp-for="TotalQuantity" class="form-control @(HasError(nameof(BookForm.TotalQuantity)) ? "is-invalid" : "")">
+                        <span asp-validation-for="TotalQuantity" class="invalid-feedback"></span>
+                    </div>
+                    <div class="col-md-8 d-flex align-items-end">
+                        @if (Model.Id != null)
+                        {
+                            <div class="form-text">
+                                Đang cho mượn <strong>@Model.BorrowedQuantity</strong> cuốn.
+                                Số lượng còn lại sẽ tự tính = Tổng số lượng − số đang cho mượn.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-text">
+                                Sách mới: số lượng còn lại = tổng số lượng.
+                            </div>
+                        }
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Mô tả</label>
+                        <textarea asp-for="Description" rows="3" class="form-control @(HasError(nameof(BookForm.Description)) ? "is-invalid" : "")"></textarea>
+                        <span asp-validation-for="Description" class="invalid-feedback"></span>
+                    </div>
+
+                    <!-- Upload nhiều ảnh cho sách -->
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-images me-1"></i>
+                            <span>@(Model.Id == null ? "Ảnh sách (có thể chọn nhiều ảnh)" : "Tải thêm ảnh cho sách (có thể chọn nhiều ảnh)")</span>
+                        </label>
+                        <input type="file" name="imageFiles" id="bookImagesInput" multiple accept="image/*" class="form-control">
+                        <div class="form-text">Hỗ trợ JPG, PNG, WEBP, GIF (tối đa 5MB/ảnh). Ảnh đầu tiên tự động làm ảnh bìa nếu sách chưa có ảnh bìa.</div>
+                        <div id="newImagesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Lưu sách</button>
+                    <a href="/manage/books" class="btn btn-outline-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quản lý ảnh hiện có khi sửa sách -->
+    @if (Model.Id != null)
+    {
+        <div class="card" style="max-width: 920px">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-collection me-1"></i> Thư viện ảnh hiện tại (<span>@existingImages.Count</span> ảnh)</span>
+            </div>
+            <div class="card-body">
+                @if (existingImages.Count == 0)
+                {
+                    <div class="text-muted small">
+                        Sách này chưa có ảnh. Chọn nhiều ảnh ở ô phía trên rồi bấm <strong>Lưu sách</strong> để tải lên.
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach (var img in existingImages)
+                        {
+                            <div class="card border manage-img-card">
+                                <img src="@img.ImageUrl" alt="Ảnh sách">
+                                <div class="p-2 d-flex flex-column gap-1">
+                                    @if (img.IsCover)
+                                    {
+                                        <span class="badge bg-primary text-center"><i class="bi bi-star-fill"></i> Ảnh bìa</span>
+                                    }
+                                    else
+                                    {
+                                        <form action="/manage/books/@Model.Id/images/@img.Id/cover" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline-primary btn-sm w-100">Đặt làm bìa</button>
+                                        </form>
+                                    }
+                                    <form action="/manage/books/@Model.Id/images/@img.Id/delete"
+                                          method="post" data-confirm="Xóa ảnh này khỏi sách?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100"><i class="bi bi-trash"></i> Xóa</button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('bookImagesInput')?.addEventListener('change', function () {
+            const container = document.getElementById('newImagesPreview');
+            container.innerHTML = '';
+            Array.from(this.files || []).forEach(file => {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.className = 'gallery-thumb active';
+                img.title = file.name;
+                container.appendChild(img);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,77 @@
+﻿@model RegisterForm
+@{
+    ViewData["Title"] = "Đăng ký - Thư viện";
+}
+<div class="card auth-card">
+    <div class="card-body p-4">
+        <h3 class="page-title text-center mb-1"><i class="bi bi-person-plus"></i> Đăng ký độc giả</h3>
+        <p class="text-center text-muted mb-4">Tạo tài khoản để mượn sách</p>
+
+        <form asp-controller="Account" asp-action="RegisterPost" method="post" novalidate>
+            @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+            {
+                foreach (var err in ViewData.ModelState[string.Empty]!.Errors)
+                {
+                    <div class="alert alert-danger py-2">@err.ErrorMessage</div>
+                }
+            }
+            <div class="mb-3">
+                <label class="form-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                <input asp-for="Username" id="registerUsername" class="form-control" />
+                <span asp-validation-for="Username" class="invalid-feedback d-block"></span>
+                <div id="usernameCheckMsg" class="small mt-1"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="invalid-feedback d-block"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Số điện thoại</label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="invalid-feedback d-block"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="invalid-feedback d-block"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nhập lại <span class="text-danger">*</span></label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword" class="invalid-feedback d-block"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng ký</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            Đã có tài khoản? <a href="/login">Đăng nhập</a>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const input = document.getElementById('registerUsername');
+            const msg = document.getElementById('usernameCheckMsg');
+            if (!input || !msg) return;
+            let timer;
+            input.addEventListener('input', () => {
+                clearTimeout(timer);
+                const val = input.value.trim();
+                if (!val) { msg.textContent = ''; return; }
+                timer = setTimeout(async () => {
+                    try {
+                        const res = await fetch('/api/auth/check-username?username=' + encodeURIComponent(val));
+                        const data = await res.json();
+                        msg.textContent = data.message || '';
+                        msg.className = 'small mt-1 ' + (data.available ? 'text-success' : 'text-danger');
+                    } catch (e) { /* ignore network error */ }
+                }, 350);
+            });
+        })();
+    </script>
+}

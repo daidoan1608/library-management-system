@@ -1,0 +1,122 @@
+@using System.Globalization
+@model BorrowRecord
+@{
+    Layout = null;
+    var viCulture = CultureInfo.GetCultureInfo("vi-VN");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phiếu mượn #@Model.Id - Thư viện VNUA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background: #f4f6f9; }
+        .slip-box { max-width: 780px; margin: 24px auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+        @@media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .slip-box { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="slip-box">
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+        <a href="/manage/borrows" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+            <i class="bi bi-printer"></i> In phiếu / Lưu PDF
+        </button>
+    </div>
+
+    <div class="text-center border-bottom pb-3 mb-4">
+        <div class="fw-bold fs-5 text-uppercase">Thư viện VNUA</div>
+        <div class="text-muted small">Học viện Nông nghiệp Việt Nam</div>
+        <h3 class="fw-bold mt-2 mb-0">PHIẾU MƯỢN SÁCH</h3>
+        <div class="text-muted">Mã phiếu: <strong>#@Model.Id</strong></div>
+    </div>
+
+    <div class="row g-2 mb-4 small">
+        <div class="col-sm-6">
+            <div><strong>Độc giả:</strong> <span>@Model.User.FullName</span></div>
+            <div><strong>Tài khoản:</strong> <span>@Model.User.Username</span></div>
+            <div><strong>Số điện thoại:</strong> <span>@(string.IsNullOrEmpty(Model.User.Phone) ? "—" : Model.User.Phone)</span></div>
+        </div>
+        <div class="col-sm-6">
+            <div><strong>Ngày mượn:</strong> <span>@Model.BorrowDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</span></div>
+            <div><strong>Hạn trả:</strong> <span>@Model.DueDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</span></div>
+            <div><strong>Ngày trả:</strong> <span>@(Model.ReturnDate.HasValue ? Model.ReturnDate.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) : "Chưa trả")</span></div>
+            <div><strong>Trạng thái:</strong> <span>@Model.DisplayStatus.Label()</span></div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-sm mb-3">
+        <thead class="table-light">
+        <tr>
+            <th style="width:50px" class="text-center">STT</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Vị trí kệ</th>
+            <th class="text-center" style="width:80px">SL</th>
+            <th class="text-center" style="width:110px">Tình trạng</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for (var i = 0; i < Model.Items.Count; i++)
+        {
+            var item = Model.Items[i];
+            <tr>
+                <td class="text-center">@(i + 1)</td>
+                <td>@item.Book.Title</td>
+                <td>@item.Book.Author</td>
+                <td>@(string.IsNullOrEmpty(item.Book.ShelfLocation) ? "—" : item.Book.ShelfLocation)</td>
+                <td class="text-center">@item.Quantity</td>
+                <td class="text-center">@(item.Returned ? "Đã trả" : "Chưa trả")</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+        <tr>
+            <th colspan="4" class="text-end">Tổng số cuốn</th>
+            <th class="text-center">@Model.TotalQuantity</th>
+            <th></th>
+        </tr>
+        </tfoot>
+    </table>
+
+    @if (Model.CalculatedFine > 0)
+    {
+        <div class="alert alert-danger py-2 small">
+            <strong>Tiền phạt quá hạn:</strong>
+            <span>@Model.CalculatedFine.ToString("N0", viCulture) VNĐ</span>
+            (<span>@Model.OverdueDays</span> ngày × 5.000đ/ngày)
+        </div>
+    }
+    @if (Model.Note != null)
+    {
+        <div class="small text-muted mb-3">
+            <strong>Ghi chú:</strong> <span>@Model.Note</span>
+        </div>
+    }
+
+    <div class="row text-center mt-5 pt-3 small">
+        <div class="col-6">
+            <div class="fw-semibold">Người mượn</div>
+            <div class="text-muted">(Ký và ghi rõ họ tên)</div>
+            <div style="height:70px"></div>
+            <div>@Model.User.FullName</div>
+        </div>
+        <div class="col-6">
+            <div class="fw-semibold">Thủ thư xác nhận</div>
+            <div class="text-muted">(Ký và ghi rõ họ tên)</div>
+            <div style="height:70px"></div>
+            <div>Thư viện VNUA</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

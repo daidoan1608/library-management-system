@@ -1,0 +1,186 @@
+@model RegisterForm
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý tài khoản - Admin";
+    var users = ViewBag.Users as List<User> ?? new List<User>();
+    var roles = ViewBag.Roles as Role[] ?? Enum.GetValues<Role>();
+    var selectedRole = ViewBag.SelectedRole as Role?;
+    var openCreateForm = ViewBag.OpenCreateForm as bool? ?? false;
+    var currentUsername = User.Identity?.Name;
+
+    bool HasError(string field) =>
+        ViewData.ModelState.TryGetValue(field, out var entry) && entry.Errors.Count > 0;
+}
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="page-title mb-0"><i class="bi bi-people"></i> Quản lý tài khoản</h3>
+        <button class="btn btn-success" type="button" data-bs-toggle="collapse" data-bs-target="#createLibrarian">
+            <i class="bi bi-person-plus"></i> Tạo tài khoản Thủ thư
+        </button>
+    </div>
+
+    <!-- Form tạo nhanh Thủ thư (có upload avatar) -->
+    <div class="collapse mb-4 @(openCreateForm ? "show" : "")" id="createLibrarian">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Tạo nhanh tài khoản Thủ thư</h5>
+                <form asp-controller="AdminUser" asp-action="CreateLibrarian" method="post"
+                      enctype="multipart/form-data" novalidate class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Tên đăng nhập *</label>
+                        <input type="text" asp-for="Username" class="form-control @(HasError(nameof(RegisterForm.Username)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Username" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Họ và tên *</label>
+                        <input type="text" asp-for="FullName" class="form-control @(HasError(nameof(RegisterForm.FullName)) ? "is-invalid" : "")">
+                        <span asp-validation-for="FullName" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" asp-for="Phone" class="form-control @(HasError(nameof(RegisterForm.Phone)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Phone" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Mật khẩu *</label>
+                        <input type="password" asp-for="Password" class="form-control @(HasError(nameof(RegisterForm.Password)) ? "is-invalid" : "")">
+                        <span asp-validation-for="Password" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Nhập lại mật khẩu *</label>
+                        <input type="password" asp-for="ConfirmPassword" class="form-control @(HasError(nameof(RegisterForm.ConfirmPassword)) ? "is-invalid" : "")">
+                        <span asp-validation-for="ConfirmPassword" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ảnh đại diện (tuỳ chọn)</label>
+                        <input type="file" name="avatarFile" accept="image/*" class="form-control">
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-success w-100"><i class="bi bi-check2"></i> Tạo Thủ thư</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lọc theo vai trò -->
+    <ul class="nav nav-pills mb-3">
+        <li class="nav-item">
+            <a class="nav-link @(selectedRole == null ? "active" : "")" href="/admin/users">Tất cả</a>
+        </li>
+        @foreach (var r in roles)
+        {
+            <li class="nav-item">
+                <a class="nav-link @(selectedRole == r ? "active" : "")"
+                   href="/admin/users?role=@r">@r.Label()</a>
+            </li>
+        }
+    </ul>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Tài khoản</th>
+                    <th>Điện thoại</th>
+                    <th>Vai trò</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var u in users)
+                {
+                    <tr>
+                        <td>@u.Id</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                @if (u.AvatarUrl != null)
+                                {
+                                    <img src="@u.AvatarUrl" alt="Avatar" class="avatar-sm">
+                                }
+                                else
+                                {
+                                    <span class="avatar-sm avatar-fallback">
+                                        <i class="bi bi-person-fill"></i>
+                                    </span>
+                                }
+                                <div>
+                                    <div class="fw-semibold">@u.FullName</div>
+                                    <div class="small text-muted">@("@" + u.Username)</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@(!string.IsNullOrEmpty(u.Phone) ? u.Phone : "—")</td>
+                        <td>
+                            <span class="badge @(u.Role == Role.ADMIN ? "bg-warning text-dark" : (u.Role == Role.LIBRARIAN ? "bg-info text-dark" : "bg-secondary"))">@u.Role.Label()</span>
+                        </td>
+                        <td>@u.CreatedAt.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (u.Enabled)
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger"><i class="bi bi-lock-fill"></i> Đã khóa</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <!-- Đổi ảnh đại diện nhanh -->
+                            <form asp-controller="AdminUser" asp-action="UpdateAvatar" asp-route-id="@u.Id" method="post"
+                                  enctype="multipart/form-data" class="d-inline">
+                                @if (selectedRole != null)
+                                {
+                                    <input type="hidden" name="role" value="@selectedRole">
+                                }
+                                <label class="btn btn-sm btn-outline-secondary mb-0" title="Đổi ảnh đại diện">
+                                    <i class="bi bi-camera"></i>
+                                    <input type="file" name="avatarFile" accept="image/*" class="d-none"
+                                           onchange="if (this.files.length) this.form.submit()">
+                                </label>
+                            </form>
+
+                            @if (u.Username != currentUsername)
+                            {
+                                <form asp-controller="AdminUser" asp-action="ToggleLock" asp-route-id="@u.Id" method="post" class="d-inline"
+                                      data-confirm="@(u.Enabled ? $"Khóa tài khoản {u.Username}?" : $"Mở khóa tài khoản {u.Username}?")">
+                                    @if (selectedRole != null)
+                                    {
+                                        <input type="hidden" name="role" value="@selectedRole">
+                                    }
+                                    @if (u.Enabled)
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-lock"></i> Khóa
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-unlock"></i> Mở khóa
+                                        </button>
+                                    }
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small ms-1">(Bạn)</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (users.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">Không có tài khoản nào</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

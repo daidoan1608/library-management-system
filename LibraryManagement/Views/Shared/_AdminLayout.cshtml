@@ -1,0 +1,166 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var uri = ViewData["CurrentUri"] as string ?? "";
+    var currentUser = ViewData["CurrentUser"] as User;
+    var pendingBorrowCount = ViewData["PendingBorrowCount"] as long? ?? 0L;
+    var isAdmin = User.IsInRole("ADMIN");
+    var isLibrarian = User.IsInRole("LIBRARIAN");
+    var successMessage = TempData["successMessage"] as string ?? ViewData["successMessage"] as string;
+    var errorMessage = TempData["errorMessage"] as string ?? ViewData["errorMessage"] as string;
+    var csrfToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="@csrfToken">
+    <title>@(ViewData["Title"] ?? "Quản trị - Thư viện VNUA")</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+    <!-- Sidebar bên trái cố định trên desktop, offcanvas trên mobile -->
+    <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar">
+        <div class="admin-sidebar-header">
+            <a class="text-decoration-none text-white d-flex align-items-center gap-2"
+               href="@(isAdmin ? "/admin/dashboard" : "/manage/borrows")">
+                <span class="brand-badge"><i class="bi bi-building-gear"></i></span>
+                <div>
+                    <div class="fw-bold lh-1">Thư viện VNUA</div>
+                    @if (isAdmin)
+                    {
+                        <small class="text-white-50">Quản trị hệ thống</small>
+                    }
+                    else if (isLibrarian)
+                    {
+                        <small class="text-white-50">Nghiệp vụ Thủ thư</small>
+                    }
+                </div>
+            </a>
+            <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar"></button>
+        </div>
+
+        <nav class="admin-nav flex-grow-1">
+            @if (isAdmin)
+            {
+                <div>
+                    <div class="admin-nav-section">Quản trị</div>
+                    <a class="admin-nav-link @(uri.StartsWith("/admin/dashboard") || uri == "/admin" ? "active" : "")" href="/admin/dashboard">
+                        <i class="bi bi-speedometer2"></i><span>Dashboard thống kê</span>
+                    </a>
+                    <a class="admin-nav-link @(uri.StartsWith("/admin/users") ? "active" : "")" href="/admin/users">
+                        <i class="bi bi-people"></i><span>Quản lý tài khoản</span>
+                    </a>
+                </div>
+            }
+
+            @if (isAdmin || isLibrarian)
+            {
+                <div>
+                    <div class="admin-nav-section">Nghiệp vụ thư viện</div>
+                    <a class="admin-nav-link @(uri.StartsWith("/manage/borrows") ? "active" : "")" href="/manage/borrows">
+                        <i class="bi bi-journal-arrow-up"></i>
+                        <span class="flex-grow-1">Phiếu mượn / trả</span>
+                        @if (pendingBorrowCount > 0)
+                        {
+                            <span class="badge bg-warning text-dark">@pendingBorrowCount</span>
+                        }
+                    </a>
+                    <a class="admin-nav-link @(uri.StartsWith("/manage/reports") ? "active" : "")" href="/manage/reports/overdue">
+                        <i class="bi bi-exclamation-triangle"></i><span>Danh sách quá hạn</span>
+                    </a>
+                    <a class="admin-nav-link @(uri.StartsWith("/manage/books") ? "active" : "")" href="/manage/books">
+                        <i class="bi bi-book"></i><span>Quản lý sách</span>
+                    </a>
+                    <a class="admin-nav-link @(uri.StartsWith("/manage/categories") ? "active" : "")" href="/manage/categories">
+                        <i class="bi bi-tags"></i><span>Quản lý thể loại</span>
+                    </a>
+                </div>
+            }
+
+            <div class="admin-nav-section">Tài khoản</div>
+            <a class="admin-nav-link @(uri.StartsWith("/manage/profile") ? "active" : "")" href="/manage/profile">
+                <i class="bi bi-person-badge"></i><span>Hồ sơ cá nhân</span>
+            </a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-outline-light btn-sm w-100">
+                    <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Vùng làm việc bên phải -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#adminSidebar">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                @if (isAdmin)
+                {
+                    <span class="badge bg-warning text-dark"><i class="bi bi-shield-lock-fill me-1"></i>ADMIN</span>
+                }
+                else if (isLibrarian)
+                {
+                    <span class="badge bg-info text-dark"><i class="bi bi-briefcase-fill me-1"></i>THỦ THƯ</span>
+                }
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="/manage/profile" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                    @if (currentUser?.AvatarUrl != null)
+                    {
+                        <img src="@currentUser.AvatarUrl" alt="Avatar" class="avatar-sm">
+                    }
+                    else
+                    {
+                        <span class="avatar-sm avatar-fallback"><i class="bi bi-person-fill"></i></span>
+                    }
+                    <div class="d-none sm-block text-end lh-sm">
+                        <div class="fw-semibold small">@(currentUser != null ? currentUser.FullName : User.Identity?.Name)</div>
+                        <div class="text-muted" style="font-size:.75rem">@("@" + User.Identity?.Name)</div>
+                    </div>
+                </a>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            @if (!string.IsNullOrEmpty(successMessage))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-1"></i> <span>@successMessage</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-octagon-fill me-1"></i> <span>@errorMessage</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+    document.querySelectorAll('form[data-confirm]').forEach(f =>
+        f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

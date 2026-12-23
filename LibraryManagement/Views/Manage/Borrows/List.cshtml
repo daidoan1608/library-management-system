@@ -1,0 +1,290 @@
+@using System.Globalization
+@using Microsoft.AspNetCore.Http
+@model ManageBorrowListViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý phiếu mượn";
+    var viCulture = CultureInfo.GetCultureInfo("vi-VN");
+
+    string BuildUrl(string basePath, BorrowStatus? status, string? keyword, int? page = null)
+    {
+        var parts = new List<KeyValuePair<string, string?>>();
+        if (status.HasValue) parts.Add(new("status", status.Value.ToString()));
+        if (!string.IsNullOrEmpty(keyword)) parts.Add(new("keyword", keyword));
+        if (page.HasValue) parts.Add(new("page", page.Value.ToString()));
+        return parts.Count == 0 ? basePath : basePath + QueryString.Create(parts).ToUriComponent();
+    }
+}
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="page-title mb-0"><i class="bi bi-journal-arrow-up"></i> Quản lý phiếu mượn / trả</h3>
+        <div class="d-flex gap-2">
+            <a href="@BuildUrl("/manage/borrows/export", Model.SelectedStatus, Model.Keyword)" class="btn btn-outline-success">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Xuất Excel (CSV)
+            </a>
+            <a href="/manage/reports/overdue" class="btn btn-outline-danger">
+                <i class="bi bi-exclamation-triangle"></i> Danh sách quá hạn
+            </a>
+        </div>
+    </div>
+
+    <!-- Thanh tìm kiếm theo mã phiếu / tên độc giả / username -->
+    <form action="/manage/borrows" method="get" class="row g-2 mb-3">
+        @if (Model.SelectedStatus.HasValue)
+        {
+            <input type="hidden" name="status" value="@Model.SelectedStatus.Value">
+        }
+        <div class="col-md-8">
+            <input type="text" name="keyword" value="@Model.Keyword" class="form-control"
+                   placeholder="Tìm theo mã phiếu (#12), họ tên hoặc username độc giả...">
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Tìm</button>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Keyword))
+        {
+            <div class="col-md-2 d-grid">
+                <a href="@BuildUrl("/manage/borrows", Model.SelectedStatus, null)" class="btn btn-outline-secondary">Xóa tìm</a>
+            </div>
+        }
+    </form>
+
+    <ul class="nav nav-pills mb-3">
+        <li class="nav-item">
+            <a class="nav-link @(Model.SelectedStatus == null ? "active" : "")"
+               href="@BuildUrl("/manage/borrows", null, Model.Keyword)">Tất cả</a>
+        </li>
+        @foreach (var s in Model.Statuses)
+        {
+            <li class="nav-item">
+                <a class="nav-link @(Model.SelectedStatus == s ? "active" : "")"
+                   href="@BuildUrl("/manage/borrows", s, Model.Keyword)">
+                    <span>@s.Label()</span>
+                    @if (s == BorrowStatus.PENDING && Model.PendingCount > 0)
+                    {
+                        <span class="badge bg-warning text-dark ms-1">@Model.PendingCount</span>
+                    }
+                </a>
+            </li>
+        }
+    </ul>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Độc giả</th>
+                    <th>Sách trong phiếu</th>
+                    <th>Ngày đặt / mượn</th>
+                    <th>Hạn trả</th>
+                    <th>Ngày trả</th>
+                    <th>Trạng thái &amp; Phạt</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (Model.Records.HasContent)
+                {
+                    foreach (var r in Model.Records.Content)
+                    {
+                        var rowClass = r.IsOverdue ? "table-danger" : (r.Status == BorrowStatus.PENDING ? "table-warning" : "");
+                        <tr class="@rowClass">
+                            <td>
+                                <div class="fw-semibold">#@r.Id</div>
+                                <div class="small text-muted">@r.TotalQuantity cuốn</div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@r.User.FullName</div>
+                                <div class="small text-muted">@r.User.Username</div>
+                            </td>
+                            <td>
+                                <ul class="list-unstyled mb-0">
+                                    @foreach (var item in r.Items)
+                                    {
+                                        <li class="mb-1 d-flex align-items-center justify-content-between gap-2">
+                                            <div>
+                                                <span class="fw-semibold">@item.Book.Title</span>
+                                                <span class="badge bg-light text-dark border ms-1">×@item.Quantity</span>
+                                                @if (item.Returned)
+                                                {
+                                                    <span class="badge bg-success-subtle text-success ms-1">Đã trả</span>
+                                                }
+                                            </div>
+                                            @if (!item.Returned && r.Items.Count > 1 && (r.Status == BorrowStatus.BORROWING || r.Status == BorrowStatus.OVERDUE))
+                                            {
+                                                <form action="/manage/borrows/@r.Id/items/@item.Id/return"
+                                                      method="post" class="d-inline"
+                                                      data-confirm="Xác nhận trả riêng sách @item.Book.Title?">
+                                                    @Html.AntiForgeryToken()
+                                                    @if (Model.SelectedStatus.HasValue)
+                                                    {
+                                                        <input type="hidden" name="status" value="@Model.SelectedStatus.Value">
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(Model.Keyword))
+                                                    {
+                                                        <input type="hidden" name="keyword" value="@Model.Keyword">
+                                                    }
+                                                    <input type="hidden" name="page" value="@Model.Records.Number">
+                                                    <button type="submit" class="btn btn-xs btn-outline-success py-0 px-2" style="font-size:.75rem">
+                                                        Trả lẻ
+                                                    </button>
+                                                </form>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                                @if (r.Note != null)
+                                {
+                                    <div class="small text-muted mt-1">
+                                        <i class="bi bi-chat-left-text"></i> <span>@r.Note</span>
+                                    </div>
+                                }
+                            </td>
+                            <td>@r.BorrowDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td>@r.DueDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td>@(r.ReturnDate.HasValue ? r.ReturnDate.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) : "—")</td>
+                            <td>
+                                <span class="badge @r.DisplayStatus.BadgeClass()">@r.DisplayStatus.Label()</span>
+                                @if (r.CalculatedFine > 0)
+                                {
+                                    <div class="small text-danger fw-semibold mt-1">Phạt: @r.CalculatedFine.ToString("N0", viCulture) đ</div>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a href="/manage/borrows/@r.Id/print" target="_blank"
+                                   class="btn btn-sm btn-outline-secondary" title="In phiếu / Lưu PDF">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+
+                                <!-- Phiếu CHỜ DUYỆT: Duyệt / Từ chối (có nhập lý do) -->
+                                @if (r.Status == BorrowStatus.PENDING)
+                                {
+                                    <form action="/manage/borrows/@r.Id/approve" method="post" class="d-inline"
+                                          data-confirm="Xác nhận duyệt cho mượn phiếu #@r.Id?">
+                                        @Html.AntiForgeryToken()
+                                        @if (Model.SelectedStatus.HasValue)
+                                        {
+                                            <input type="hidden" name="status" value="@Model.SelectedStatus.Value">
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.Keyword))
+                                        {
+                                            <input type="hidden" name="keyword" value="@Model.Keyword">
+                                        }
+                                        <input type="hidden" name="page" value="@Model.Records.Number">
+                                        <button type="submit" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-check-lg"></i> Duyệt
+                                        </button>
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal" data-bs-target="#rejectModal"
+                                            data-record-id="@r.Id" data-reader="@r.User.FullName">
+                                        <i class="bi bi-x-lg"></i> Từ chối
+                                    </button>
+                                }
+
+                                <!-- Phiếu ĐANG MƯỢN / QUÁ HẠN: Xác nhận trả -->
+                                @if (r.Status == BorrowStatus.BORROWING || r.Status == BorrowStatus.OVERDUE)
+                                {
+                                    <form action="/manage/borrows/@r.Id/return" method="post" class="d-inline"
+                                          data-confirm="Xác nhận độc giả đã trả toàn bộ phiếu #@r.Id?">
+                                        @Html.AntiForgeryToken()
+                                        @if (Model.SelectedStatus.HasValue)
+                                        {
+                                            <input type="hidden" name="status" value="@Model.SelectedStatus.Value">
+                                        }
+                                        @if (!string.IsNullOrEmpty(Model.Keyword))
+                                        {
+                                            <input type="hidden" name="keyword" value="@Model.Keyword">
+                                        }
+                                        <input type="hidden" name="page" value="@Model.Records.Number">
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            <i class="bi bi-check2-circle"></i>
+                                            <span>@(r.Items.Count > 1 ? "Trả cả phiếu" : "Xác nhận đã trả")</span>
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">Không có phiếu mượn nào</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.Records.TotalPages > 1)
+    {
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(Model.Records.IsFirst ? "disabled" : "")">
+                    <a class="page-link" href="@BuildUrl("/manage/borrows", Model.SelectedStatus, Model.Keyword, Model.Records.Number - 1)">&laquo;</a>
+                </li>
+                @for (var i = 0; i < Model.Records.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Records.Number ? "active" : "")">
+                        <a class="page-link" href="@BuildUrl("/manage/borrows", Model.SelectedStatus, Model.Keyword, i)">@(i + 1)</a>
+                    </li>
+                }
+                <li class="page-item @(Model.Records.IsLast ? "disabled" : "")">
+                    <a class="page-link" href="@BuildUrl("/manage/borrows", Model.SelectedStatus, Model.Keyword, Model.Records.Number + 1)">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+    <!-- Modal nhập lý do từ chối phiếu -->
+    <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="rejectForm" method="post" class="modal-content">
+                @Html.AntiForgeryToken()
+                @if (Model.SelectedStatus.HasValue)
+                {
+                    <input type="hidden" name="status" value="@Model.SelectedStatus.Value">
+                }
+                @if (!string.IsNullOrEmpty(Model.Keyword))
+                {
+                    <input type="hidden" name="keyword" value="@Model.Keyword">
+                }
+                <input type="hidden" name="page" value="@Model.Records.Number">
+                <div class="modal-header">
+                    <h5 class="modal-title">Từ chối phiếu đặt mượn <span id="rejectRecordLabel"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-2">Sách trong phiếu sẽ được tự động hoàn trả lại kho.</p>
+                    <label class="form-label" for="rejectReason">Lý do từ chối (hiển thị cho độc giả)</label>
+                    <textarea id="rejectReason" name="reason" rows="3" class="form-control" maxlength="500"
+                              placeholder="VD: Sách đang bảo trì, thông tin chưa hợp lệ..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-x-lg"></i> Xác nhận từ chối</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const rejectModal = document.getElementById('rejectModal');
+        if (rejectModal) {
+            rejectModal.addEventListener('show.bs.modal', e => {
+                const btn = e.relatedTarget;
+                const id = btn.getAttribute('data-record-id');
+                const reader = btn.getAttribute('data-reader');
+                document.getElementById('rejectRecordLabel').textContent = '#' + id + ' (' + reader + ')';
+                document.getElementById('rejectForm').action = '/manage/borrows/' + id + '/reject';
+                document.getElementById('rejectReason').value = '';
+            });
+        }
+    </script>
+}

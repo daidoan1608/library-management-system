@@ -1,0 +1,150 @@
+@model ManageBookListViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý sách";
+
+    string PageUrl(int p)
+    {
+        var kw = Uri.EscapeDataString(Model.Keyword ?? string.Empty);
+        var cat = Model.CategoryId.HasValue ? $"&categoryId={Model.CategoryId.Value}" : string.Empty;
+        return $"/manage/books?keyword={kw}{cat}&page={p}";
+    }
+}
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="page-title mb-0"><i class="bi bi-book"></i> Quản lý sách</h3>
+        <a href="/manage/books/new" class="btn btn-success"><i class="bi bi-plus-lg"></i> Thêm sách</a>
+    </div>
+
+    <form action="/manage/books" method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input type="text" name="keyword" value="@Model.Keyword" class="form-control" placeholder="Tên sách hoặc tác giả...">
+        </div>
+        <div class="col-md-4">
+            <select name="categoryId" class="form-select">
+                <option value="">-- Tất cả thể loại --</option>
+                @foreach (var c in Model.Categories)
+                {
+                    if (Model.CategoryId == c.Id)
+                    {
+                        <option value="@c.Id" selected>@c.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@c.Id">@c.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Lọc</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Ảnh</th>
+                    <th>Tên sách</th>
+                    <th>Tác giả</th>
+                    <th>Thể loại</th>
+                    <th class="text-center">Tổng</th>
+                    <th class="text-center">Còn</th>
+                    <th class="text-center">Đang mượn</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var b in Model.Books.Content)
+                {
+                    <tr>
+                        <td>@b.Id</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                @if (b.CoverImageUrl != null)
+                                {
+                                    <img src="@b.CoverImageUrl" alt="Bìa" class="book-thumb">
+                                }
+                                else
+                                {
+                                    <span class="book-thumb"><i class="bi bi-book"></i></span>
+                                }
+                                @if (b.Images != null && b.Images.Count > 0)
+                                {
+                                    <span class="badge bg-light text-dark border">@(b.Images.Count) ảnh</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="fw-semibold">
+                            <a href="/manage/books/@b.Id/edit">@b.Title</a>
+                            @if (!string.IsNullOrEmpty(b.Isbn) || !string.IsNullOrEmpty(b.ShelfLocation))
+                            {
+                                <div class="small text-muted fw-normal">
+                                    @if (!string.IsNullOrEmpty(b.ShelfLocation))
+                                    {
+                                        <span>@b.ShelfLocation</span>
+                                    }
+                                    @if (!string.IsNullOrEmpty(b.Isbn) && !string.IsNullOrEmpty(b.ShelfLocation))
+                                    {
+                                        <span> · </span>
+                                    }
+                                    @if (!string.IsNullOrEmpty(b.Isbn))
+                                    {
+                                        <span>ISBN: @b.Isbn</span>
+                                    }
+                                </div>
+                            }
+                        </td>
+                        <td>@b.Author</td>
+                        <td>@b.Category.Name</td>
+                        <td class="text-center">@b.TotalQuantity</td>
+                        <td class="text-center">
+                            <span class="badge @(b.AvailableQuantity > 0 ? "bg-success" : "bg-secondary")">@b.AvailableQuantity</span>
+                        </td>
+                        <td class="text-center">@b.BorrowedQuantity</td>
+                        <td class="text-end text-nowrap">
+                            <a href="/manage/books/@b.Id/edit" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i> Sửa
+                            </a>
+                            <form action="/manage/books/@b.Id/delete" method="post" class="d-inline"
+                                  data-confirm="Xóa sách @b.Title?">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Books.HasContent)
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">Không có sách nào</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.Books.TotalPages > 1)
+    {
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(Model.Books.IsFirst ? "disabled" : "")">
+                    <a class="page-link" href="@PageUrl(Model.Books.Number - 1)">&laquo;</a>
+                </li>
+                @for (var i = 0; i < Model.Books.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Books.Number ? "active" : "")">
+                        <a class="page-link" href="@PageUrl(i)">@(i + 1)</a>
+                    </li>
+                }
+                <li class="page-item @(Model.Books.IsLast ? "disabled" : "")">
+                    <a class="page-link" href="@PageUrl(Model.Books.Number + 1)">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</section>

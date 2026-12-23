@@ -1,0 +1,30 @@
+@model Category
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thể loại - Thêm/Sửa";
+    bool HasError(string key) => ViewData.ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0;
+}
+<section>
+    <h3 class="page-title mb-3">@(Model.Id == 0 ? "Thêm thể loại" : "Sửa thể loại")</h3>
+
+    <div class="card" style="max-width: 640px">
+        <div class="card-body">
+            <form action="/manage/categories/save" method="post" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id">
+                <div class="mb-3">
+                    <label class="form-label">Tên thể loại <span class="text-danger">*</span></label>
+                    <input type="text" asp-for="Name" class="form-control @(HasError(nameof(Category.Name)) ? "is-invalid" : "")">
+                    <span asp-validation-for="Name" class="invalid-feedback"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mô tả</label>
+                    <textarea asp-for="Description" rows="3" class="form-control @(HasError(nameof(Category.Description)) ? "is-invalid" : "")"></textarea>
+                    <span asp-validation-for="Description" class="invalid-feedback"></span>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Lưu</button>
+                <a href="/manage/categories" class="btn btn-outline-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</section>

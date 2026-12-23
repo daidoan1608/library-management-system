@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập - Thư viện VNUA";
+    var q = Context.Request.Query;
+}
+<div class="card auth-card">
+    <div class="card-body p-4">
+        <h3 class="page-title text-center mb-1"><i class="bi bi-person-lock"></i> Đăng nhập</h3>
+        <p class="text-center text-muted mb-4">Thư viện VNUA</p>
+
+        @if (q.ContainsKey("error"))
+        {
+            <div class="alert alert-danger py-2"><i class="bi bi-x-circle"></i> Sai tên đăng nhập hoặc mật khẩu</div>
+        }
+        @if (q.ContainsKey("locked"))
+        {
+            <div class="alert alert-danger py-2"><i class="bi bi-lock-fill"></i> Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.</div>
+        }
+        @if (q.ContainsKey("logout"))
+        {
+            <div class="alert alert-success py-2"><i class="bi bi-check-circle"></i> Bạn đã đăng xuất</div>
+        }
+
+        <form asp-controller="Account" asp-action="LoginPost" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="username">Tên đăng nhập</label>
+                <input type="text" id="username" name="Username" class="form-control" required autofocus
+                       onblur="this.value=this.value.trim()">
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Mật khẩu</label>
+                <input type="password" id="password" name="Password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            Chưa có tài khoản? <a href="/register">Đăng ký ngay</a>
+        </p>
+    </div>
+</div>

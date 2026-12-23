@@ -1,0 +1,102 @@
+@using System.Globalization
+@model OverdueReportViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Danh sách quá hạn";
+    var viCulture = CultureInfo.GetCultureInfo("vi-VN");
+}
+<section>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h3 class="page-title mb-0"><i class="bi bi-exclamation-triangle text-danger"></i> Danh sách phiếu quá hạn</h3>
+        <div class="d-flex gap-2">
+            <a href="/manage/reports/overdue/export" class="btn btn-outline-success">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Xuất Excel (CSV)
+            </a>
+            <form action="/manage/reports/overdue/sync" method="post"
+                  data-confirm="Chuyển tất cả phiếu đang mượn đã quá hạn sang trạng thái Quá hạn?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-arrow-repeat"></i> Cập nhật trạng thái quá hạn
+                    @if (Model.PendingCount > 0)
+                    {
+                        <span class="badge bg-light text-danger ms-1">@Model.PendingCount</span>
+                    }
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert @(Model.PendingCount > 0 ? "alert-warning" : "alert-light border")">
+        <i class="bi bi-info-circle"></i>
+        Có <strong>@Model.Records.Count</strong> phiếu chưa trả đã quá ngày hẹn trả
+        (tổng tiền phạt tạm tính: <strong class="text-danger">@Model.TotalFine.ToString("N0", viCulture) đ</strong>),
+        trong đó <strong>@Model.PendingCount</strong> phiếu chưa được đồng bộ sang trạng thái <em>Quá hạn</em>.
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Độc giả</th>
+                    <th>Liên hệ</th>
+                    <th>Sách chưa trả</th>
+                    <th>Ngày mượn</th>
+                    <th>Hạn trả</th>
+                    <th class="text-center">Số ngày trễ</th>
+                    <th class="text-end">Tiền phạt (5.000đ/ngày)</th>
+                    <th>Trạng thái</th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (Model.Records.Count > 0)
+                {
+                    foreach (var r in Model.Records)
+                    {
+                        <tr>
+                            <td>#@r.Id</td>
+                            <td>
+                                <div class="fw-semibold">@r.User.FullName</div>
+                                <div class="small text-muted">@r.User.Username</div>
+                            </td>
+                            <td>@(string.IsNullOrEmpty(r.User.Phone) ? "—" : r.User.Phone)</td>
+                            <td>
+                                <ul class="list-unstyled mb-0">
+                                    @foreach (var item in r.Items.Where(i => !i.Returned))
+                                    {
+                                        <li>
+                                            <span>@item.Book.Title</span>
+                                            <span class="badge bg-light text-dark border ms-1">×@item.Quantity</span>
+                                        </li>
+                                    }
+                                </ul>
+                            </td>
+                            <td>@r.BorrowDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td class="text-danger fw-semibold">@r.DueDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td class="text-center"><span class="badge bg-danger">@r.OverdueDays</span></td>
+                            <td class="text-end text-danger fw-semibold">@r.CalculatedFine.ToString("N0", viCulture) đ</td>
+                            <td>
+                                <span class="badge @r.Status.BadgeClass()">@r.Status.Label()</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            <i class="bi bi-emoji-smile"></i> Không có phiếu nào quá hạn
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p class="small text-muted mt-2">
+        Cột <em>Trạng thái</em> hiển thị trạng thái đang lưu trong CSDL. Bấm “Cập nhật trạng thái quá hạn” để chuyển hàng loạt
+        <span class="badge bg-primary">Đang mượn</span> → <span class="badge bg-danger">Quá hạn</span>.
+        Để ghi nhận trả sách, vào <a href="/manage/borrows">Quản lý phiếu mượn</a>.
+    </p>
+</section>

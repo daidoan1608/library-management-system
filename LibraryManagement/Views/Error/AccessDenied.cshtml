@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "403 - Không có quyền truy cập";
+    var privileged = User.IsInRole("ADMIN") || User.IsInRole("LIBRARIAN");
+    Layout = privileged ? "_AdminLayout" : "_Layout";
+}
+<div class="text-center py-5">
+    <div class="error-code">403</div>
+    <h3 class="mt-3">Bạn không có quyền truy cập trang này</h3>
+    <p class="text-muted">Chức năng này chỉ dành cho vai trò được phân quyền. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ quản trị viên.</p>
+    @if (User.IsInRole("ADMIN"))
+    {
+        <a href="/admin/dashboard" class="btn btn-primary"><i class="bi bi-speedometer2 me-1"></i> Về Dashboard</a>
+    }
+    else if (User.IsInRole("LIBRARIAN"))
+    {
+        <a href="/manage/borrows" class="btn btn-primary"><i class="bi bi-journal-arrow-up me-1"></i> Về Quản lý phiếu mượn</a>
+    }
+    else
+    {
+        <a href="/" class="btn btn-primary"><i class="bi bi-house me-1"></i> Về trang chủ</a>
+    }
+</div>

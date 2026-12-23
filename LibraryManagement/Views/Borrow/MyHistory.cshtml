@@ -1,0 +1,136 @@
+@using System.Globalization
+@model LibraryManagement.Controllers.BorrowController.MyHistoryViewModel
+@{
+    ViewData["Title"] = "Lịch sử mượn trả - Thư viện";
+    var cartItemCount = ViewData["CartItemCount"] as int? ?? 0;
+    var viCulture = new CultureInfo("vi-VN");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="page-title mb-0"><i class="bi bi-clock-history"></i> Lịch sử mượn trả của tôi</h3>
+    <div class="d-flex gap-2">
+        <a href="/borrows/cart" class="btn btn-outline-primary">
+            <i class="bi bi-bag-plus"></i> Giỏ mượn
+            @if (cartItemCount > 0)
+            {
+                <span class="badge bg-warning text-dark ms-1">@cartItemCount</span>
+            }
+        </a>
+        <a href="/" class="btn btn-primary"><i class="bi bi-search"></i> Đặt mượn thêm</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-sm-6 col-md-3">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Tổng số phiếu</div>
+            <div class="fs-3 fw-bold">@Model.Records.Count</div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Chờ duyệt</div>
+            <div class="fs-3 fw-bold text-warning">@Model.PendingCount</div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Đang mượn</div>
+            <div class="fs-3 fw-bold text-primary">@Model.ActiveCount</div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-md-3">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small">Quá hạn</div>
+            <div class="fs-3 fw-bold text-danger">@Model.OverdueCount</div>
+        </div></div>
+    </div>
+</div>
+
+@if (Model.OverdueCount > 0)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        Bạn đang có <strong>@Model.OverdueCount</strong> phiếu mượn quá hạn. Vui lòng mang trả thư viện sớm nhất!
+    </div>
+}
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Danh sách sách trong phiếu</th>
+                <th>Ngày đặt / mượn</th>
+                <th>Hạn trả</th>
+                <th>Ngày trả</th>
+                <th>Trạng thái</th>
+                <th class="text-end">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var r in Model.Records)
+            {
+                <tr class="@(r.IsOverdue ? "table-danger" : "")">
+                    <td>
+                        <div class="fw-semibold">#@r.Id</div>
+                        <div class="small text-muted">@r.TotalQuantity cuốn</div>
+                    </td>
+                    <td>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var item in r.Items)
+                            {
+                                <li class="mb-1 d-flex align-items-center flex-wrap gap-2">
+                                    <a href="/books/@item.Book.Id" class="fw-semibold text-decoration-none">@item.Book.Title</a>
+                                    <span class="badge bg-light text-dark border">&times;@item.Quantity</span>
+                                    @if (item.Returned && r.Status != BorrowStatus.RETURNED)
+                                    {
+                                        <span class="badge bg-success-subtle text-success">Đã trả</span>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    </td>
+                    <td>@r.BorrowDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                    <td>@r.DueDate.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                    <td>@(r.ReturnDate.HasValue ? r.ReturnDate.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) : "—")</td>
+                    <td>
+                        <span class="badge @r.DisplayStatus.BadgeClass()">@r.DisplayStatus.Label()</span>
+                        @if (r.IsOverdue)
+                        {
+                            <div class="small text-danger">Trễ @r.OverdueDays ngày &middot; Phạt @r.CalculatedFine.ToString("N0", viCulture) đ</div>
+                        }
+                        @if (!r.IsOverdue && r.CalculatedFine > 0)
+                        {
+                            <div class="small text-danger">Phạt trễ hạn: @r.CalculatedFine.ToString("N0", viCulture) đ</div>
+                        }
+                        @if (r.Note != null)
+                        {
+                            <div class="small text-muted mt-1">
+                                <i class="bi bi-chat-left-text"></i> <span>@r.Note</span>
+                            </div>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (r.Status == BorrowStatus.PENDING)
+                        {
+                            <form action="/borrows/@r.Id/cancel" method="post" class="d-inline"
+                                  data-confirm="Hủy yêu cầu đặt mượn #@r.Id?">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Hủy yêu cầu</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Records.Count == 0)
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Bạn chưa đặt mượn cuốn sách nào</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

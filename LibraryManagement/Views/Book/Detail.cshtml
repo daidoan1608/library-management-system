@@ -1,0 +1,154 @@
+@model LibraryManagement.Controllers.BookController.DetailViewModel
+@{
+    ViewData["Title"] = "Chi tiết sách - Thư viện";
+    var book = Model.Book;
+    var images = Model.BookImages;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Tra cứu sách</a></li>
+        <li class="breadcrumb-item active">@book.Title</li>
+    </ol>
+</nav>
+
+<div class="card">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <!-- Gallery nhiều ảnh của sách -->
+            <div class="col-md-5">
+                @if (images.Count == 0)
+                {
+                    <div class="book-cover large">
+                        <i class="bi bi-book"></i>
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        <div id="bookCarousel" class="carousel slide" data-bs-ride="false">
+                            <div class="carousel-inner">
+                                @for (var idx = 0; idx < images.Count; idx++)
+                                {
+                                    <div class="carousel-item @(idx == 0 ? "active" : "")">
+                                        <img src="@images[idx].ImageUrl" alt="@book.Title" class="gallery-main-img">
+                                    </div>
+                                }
+                            </div>
+                            @if (images.Count > 1)
+                            {
+                                <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+                                </button>
+                            }
+                        </div>
+
+                        <!-- Dải thumbnail chọn nhanh khi sách có nhiều ảnh -->
+                        @if (images.Count > 1)
+                        {
+                            <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
+                                @for (var idx = 0; idx < images.Count; idx++)
+                                {
+                                    <img src="@images[idx].ImageUrl" alt="Thumbnail"
+                                         class="gallery-thumb @(idx == 0 ? "active" : "")"
+                                         data-bs-target="#bookCarousel" data-bs-slide-to="@idx">
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-7">
+                <span class="badge bg-light text-dark border mb-2">@book.Category.Name</span>
+                <h2 class="fw-bold">@book.Title</h2>
+                <p class="text-muted fs-5 mb-3">Tác giả: <span>@book.Author</span></p>
+
+                <table class="table table-sm w-auto">
+                    <tr><th class="pe-4">Nhà xuất bản</th><td>@(string.IsNullOrEmpty(book.Publisher) ? "—" : book.Publisher)</td></tr>
+                    <tr><th class="pe-4">Năm xuất bản</th><td>@(book.PublishYear?.ToString() ?? "—")</td></tr>
+                    <tr><th class="pe-4">Mã ISBN</th><td>@(string.IsNullOrEmpty(book.Isbn) ? "—" : book.Isbn)</td></tr>
+                    <tr><th class="pe-4">Vị trí kệ</th><td>@(string.IsNullOrEmpty(book.ShelfLocation) ? "—" : book.ShelfLocation)</td></tr>
+                    <tr><th class="pe-4">Tổng số cuốn</th><td>@book.TotalQuantity</td></tr>
+                    <tr>
+                        <th class="pe-4">Còn lại</th>
+                        <td>
+                            <span class="fw-bold @(book.AvailableQuantity > 0 ? "text-success" : "text-danger")"
+                                  id="available-quantity">@book.AvailableQuantity</span> cuốn
+                        </td>
+                    </tr>
+                </table>
+
+                @if (!string.IsNullOrEmpty(book.Description))
+                {
+                    <p class="mb-4">@book.Description</p>
+                }
+
+                <!-- Form Mượn sách (chỉ dành cho Độc giả): hỗ trợ gom nhiều sách vào giỏ hoặc mượn ngay -->
+                @if (User.IsInRole("USER"))
+                {
+                    @if (book.AvailableQuantity > 0)
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            <form action="/borrows/cart/add" method="post"
+                                  class="d-flex flex-wrap align-items-center gap-2 p-3 border rounded bg-white ajax-add-cart-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="bookId" value="@book.Id">
+                                <label class="form-label mb-0 fw-semibold small" for="cartQty">Số lượng:</label>
+                                <input type="number" id="cartQty" name="quantity" value="1" min="1"
+                                       max="@book.AvailableQuantity" class="form-control form-control-sm text-center" style="width:72px">
+                                <button type="submit" class="btn btn-outline-primary">
+                                    <i class="bi bi-bag-plus me-1"></i> Thêm vào giỏ mượn (mượn nhiều sách)
+                                </button>
+                            </form>
+
+                            <form action="/borrows" method="post"
+                                  class="row g-2 align-items-end p-3 bg-light rounded">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="bookId" value="@book.Id">
+                                <div class="col-sm-6">
+                                    <label class="form-label mb-1" for="dueDate">Ngày hẹn trả (đặt mượn ngay 1 cuốn)</label>
+                                    <input type="date" id="dueDate" name="dueDate" class="form-control" required
+                                           value="@Model.DefaultDueDate.ToString("yyyy-MM-dd")"
+                                           min="@Model.MinDueDate.ToString("yyyy-MM-dd")"
+                                           max="@Model.MaxDueDate.ToString("yyyy-MM-dd")">
+                                </div>
+                                <div class="col-sm-6 d-grid">
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-send-check"></i> Đặt mượn ngay</button>
+                                </div>
+                                <div class="col-12 form-text mt-1">Yêu cầu đặt mượn sẽ chuyển sang <strong>Đang mượn</strong> sau khi Thủ thư xác nhận.</div>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary mb-0">
+                            <i class="bi bi-hourglass-split"></i> Sách hiện đã được mượn hết, vui lòng quay lại sau.
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info mb-0">
+                        <i class="bi bi-info-circle"></i> Vui lòng <a href="/login" class="alert-link">đăng nhập</a> để mượn sách.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const carousel = document.getElementById('bookCarousel');
+        if (carousel) {
+            const thumbs = document.querySelectorAll('.gallery-thumb');
+            carousel.addEventListener('slid.bs.carousel', e => {
+                thumbs.forEach((t, idx) => t.classList.toggle('active', idx === e.to));
+            });
+        }
+    </script>
+}

@@ -1,0 +1,1264 @@
+<mxfile host="app.diagrams.net" modified="2026-12-19T08:35:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="s1-auth" name="1. Đăng ký &amp; Đăng nhập">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1590" pageHeight="1304" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SƠ ĐỒ TUẦN TỰ — ĐĂNG KÝ (AJAX CHECK USERNAME) &amp; ĐĂNG NHẬP 1 CỔNG PHÂN QUYỀN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1530" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_actor" value="Người dùng (Guest / User / Staff)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="82" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_actor" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="114" as="sourcePoint" />
+            <mxPoint x="182" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ui" value="Browser UI&#10;(Login / Register)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="327" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ui" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="114" as="sourcePoint" />
+            <mxPoint x="427" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ctrl" value="ApiController /&#10;AccountController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="572" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ctrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="114" as="sourcePoint" />
+            <mxPoint x="672" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_sec" value="Cookie Auth &amp;amp;&#10;PathAuthorizationMiddleware" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="817" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_sec" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="114" as="sourcePoint" />
+            <mxPoint x="917" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_svc" value="UserService /&#10;AuthService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_svc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="114" as="sourcePoint" />
+            <mxPoint x="1162" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_repo" value="AppDbContext&#10;(EF Core / SQL Server)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1307" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_repo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="114" as="sourcePoint" />
+            <mxPoint x="1407" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="frm_41" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="385" y="1068" width="574" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_42" value="&lt;b&gt;alt&lt;/b&gt; [Tài khoản bị khóa (Enabled=false)]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="385" y="1068" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_45" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385" y="1182" as="sourcePoint" />
+            <mxPoint x="959" y="1182" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_46" value="[else: Xác thực thành công]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="391" y="1184" width="195" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="div_43" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385" y="1124" as="sourcePoint" />
+            <mxPoint x="959" y="1124" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_44" value="[else: Sai username hoặc mật khẩu]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="391" y="1126" width="244" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_27" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="385" y="524" width="1064" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_28" value="&lt;b&gt;alt&lt;/b&gt; [Dữ liệu không hợp lệ / trùng username]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="385" y="524" width="316" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_29" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385" y="580" as="sourcePoint" />
+            <mxPoint x="1449" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_30" value="[else: Dữ liệu hợp lệ]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="391" y="582" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_11" value="LUỒNG 1: ĐĂNG KÝ TÀI KHOẢN ĐỘC GIẢ (/register)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="158" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_12" value="1. Nhập username trên form /register" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="204" as="sourcePoint" />
+            <mxPoint x="427" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" value="2. GET /api/auth/check-username?username=..." style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="240" as="sourcePoint" />
+            <mxPoint x="672" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" value="3. UsernameExists(cleanUsername)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="276" as="sourcePoint" />
+            <mxPoint x="1162" y="276" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" value="4. Users.Any(u =&gt; u.Username == clean)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="312" as="sourcePoint" />
+            <mxPoint x="1407" y="312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_16" value="5. bool" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="346" as="sourcePoint" />
+            <mxPoint x="1162" y="346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_17" value="6. JSON { available, message }" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="380" as="sourcePoint" />
+            <mxPoint x="427" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" value="7. Nhấn 'Đăng ký' (POST /register)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="420" as="sourcePoint" />
+            <mxPoint x="427" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_19" value="8. RegisterPost(RegisterForm)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="456" as="sourcePoint" />
+            <mxPoint x="672" y="456" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_20" value="9. Kiểm tra ModelState, trùng Username &amp; ConfirmPassword" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="492" as="sourcePoint" />
+            <mxPoint x="1162" y="492" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_21" value="10. Trả về View(&quot;Register&quot;) kèm lỗi ModelState" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="558" as="sourcePoint" />
+            <mxPoint x="427" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_22" value="11. Create(form, Role.USER)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="616" as="sourcePoint" />
+            <mxPoint x="1162" y="616" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_23" value="12. passwordEncoder.Encode() [BCrypt]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="652" as="sourcePoint" />
+            <mxPoint x="1162" y="678" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1214" y="652" />
+              <mxPoint x="1214" y="678" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_24" value="13. Users.Add(User [Role=USER, Enabled=true]) &amp; SaveChanges()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="702" as="sourcePoint" />
+            <mxPoint x="1407" y="702" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" value="14. User đã lưu" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="736" as="sourcePoint" />
+            <mxPoint x="1162" y="736" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_26" value="15. Redirect /login (TempData: Đăng ký thành công)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="770" as="sourcePoint" />
+            <mxPoint x="427" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_31" value="LUỒNG 2: ĐĂNG NHẬP 1 CỔNG PHÂN QUYỀN (/login)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="814" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_32" value="16. Nhập username &amp; password → POST /login" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="860" as="sourcePoint" />
+            <mxPoint x="427" y="860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_33" value="17. LoginPost(LoginForm) → LoginAsync()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="896" as="sourcePoint" />
+            <mxPoint x="917" y="896" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_34" value="18. ValidateCredentials(username, password)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="932" as="sourcePoint" />
+            <mxPoint x="1162" y="932" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_35" value="19. Users.FirstOrDefault(u =&gt; u.Username == clean)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="968" as="sourcePoint" />
+            <mxPoint x="1407" y="968" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_36" value="20. User?" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="1002" as="sourcePoint" />
+            <mxPoint x="1162" y="1002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_37" value="21. (LoginResult, User) &amp; BCrypt.Matches()" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="1036" as="sourcePoint" />
+            <mxPoint x="917" y="1036" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_38" value="22. LoginResult.Locked → Redirect /login?locked" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="1102" as="sourcePoint" />
+            <mxPoint x="427" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_39" value="23. InvalidCredentials → Redirect /login?error" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="1160" as="sourcePoint" />
+            <mxPoint x="427" y="1160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_40" value="24. SignInAsync(Cookie) &amp; GetHomeUrl: ADMIN→/admin/dashboard | LIBRARIAN→/manage/borrows | USER→/" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="1218" as="sourcePoint" />
+            <mxPoint x="427" y="1218" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="s2-borrow" name="2. Giỏ mượn &amp; Đặt mượn">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1352" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SƠ ĐỒ TUẦN TỰ — GIỎ MƯỢN SÁCH (AJAX) &amp; ĐẶT MƯỢN NHIỀU SÁCH (WITH UPDLOCK, ROWLOCK)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1560" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_user" value="Độc giả&#10;(Role: USER)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="85" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_user" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="185" y="114" as="sourcePoint" />
+            <mxPoint x="185" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ui" value="Browser UI&#10;(Detail / Cart)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="335" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ui" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="114" as="sourcePoint" />
+            <mxPoint x="435" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ctrl" value="ApiController /&#10;BorrowController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="585" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ctrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="114" as="sourcePoint" />
+            <mxPoint x="685" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_sess" value="CartService / ISession&#10;(BORROW_CART)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="835" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_sess" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="935" y="114" as="sourcePoint" />
+            <mxPoint x="935" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_svc" value="BorrowService&#10;(EF Core Transaction)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_svc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="114" as="sourcePoint" />
+            <mxPoint x="1185" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_repo" value="AppDbContext&#10;(EF Core / SQL Server)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_repo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1435" y="114" as="sourcePoint" />
+            <mxPoint x="1435" y="1327" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="frm_44" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="393" y="812" width="1084" height="482" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_45" value="&lt;b&gt;alt&lt;/b&gt; [Có phiếu quá hạn hoặc tổng &gt; 5 cuốn]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="393" y="812" width="302" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_46" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="393" y="902" as="sourcePoint" />
+            <mxPoint x="1477" y="902" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_47" value="[else: Đủ điều kiện mượn]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="399" y="904" width="181" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_37" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="1143" y="980" width="334" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_38" value="&lt;b&gt;loop&lt;/b&gt; [Mỗi bookId trong sortedBookIds]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1143" y="980" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_19" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="393" y="340" width="584" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_20" value="&lt;b&gt;alt&lt;/b&gt; [Sách hết kho hoặc vượt AvailableQuantity]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="393" y="340" width="337" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_21" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="393" y="396" as="sourcePoint" />
+            <mxPoint x="977" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_22" value="[else: Hợp lệ]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="399" y="398" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_11" value="BƯỚC 1: THÊM SÁCH VÀO GIỎ MƯỢN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="158" width="1520" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_12" value="1. Nhấn 'Thêm vào giỏ' (Ajax / Form)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="185" y="204" as="sourcePoint" />
+            <mxPoint x="435" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" value="2. POST /api/cart/add (bookId, quantity)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="240" as="sourcePoint" />
+            <mxPoint x="685" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" value="3. BookService.GetById(bookId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="276" as="sourcePoint" />
+            <mxPoint x="1435" y="276" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" value="4. Book" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1435" y="310" as="sourcePoint" />
+            <mxPoint x="685" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_16" value="5. Lỗi 400 JSON / TempData Error (hết kho)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="374" as="sourcePoint" />
+            <mxPoint x="435" y="374" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_17" value="6. Lưu JSON Dictionary&lt;bookId, qty&gt; vào Session BORROW_CART" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="432" as="sourcePoint" />
+            <mxPoint x="935" y="432" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" value="7. JSON { success: true, cartCount }" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="466" as="sourcePoint" />
+            <mxPoint x="435" y="466" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_23" value="BƯỚC 2: GỬI YÊU CẦU ĐẶT MƯỢN NHIỀU SÁCH (CHECKOUT)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="510" width="1520" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_24" value="8. Chọn hạn trả (dueDate) → Gửi yêu cầu mượn" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="185" y="556" as="sourcePoint" />
+            <mxPoint x="435" y="556" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" value="9. POST /borrows/cart/checkout (dueDate)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="592" as="sourcePoint" />
+            <mxPoint x="685" y="592" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_26" value="10. CartService.Get() → Dictionary&lt;long, int&gt;" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="628" as="sourcePoint" />
+            <mxPoint x="935" y="628" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_27" value="11. BorrowMultiple(username, cart, dueDate)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="662" as="sourcePoint" />
+            <mxPoint x="1185" y="662" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_28" value="12. Kiểm tra giỏ rỗng &amp; today &lt; dueDate ≤ +60 ngày" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="698" as="sourcePoint" />
+            <mxPoint x="1185" y="724" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1237" y="698" />
+              <mxPoint x="1237" y="724" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_29" value="13. Kiểm tra BorrowRecords quá hạn &amp; Sum(BorrowItems đang giữ)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="748" as="sourcePoint" />
+            <mxPoint x="1435" y="748" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_30" value="14. hasOverdue, currentHolding" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1435" y="782" as="sourcePoint" />
+            <mxPoint x="1185" y="782" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_31" value="15. throw BusinessException (quá hạn / vượt 5 cuốn)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="846" as="sourcePoint" />
+            <mxPoint x="685" y="846" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_32" value="16. Redirect /borrows/cart (TempData Error)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="880" as="sourcePoint" />
+            <mxPoint x="435" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_33" value="17. BeginTransaction() &amp; sắp xếp bookIds tăng dần (tránh deadlock)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="938" as="sourcePoint" />
+            <mxPoint x="1185" y="964" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1237" y="938" />
+              <mxPoint x="1237" y="964" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_34" value="18. FindBookForUpdate(bookId) [WITH (UPDLOCK, ROWLOCK)]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="1014" as="sourcePoint" />
+            <mxPoint x="1435" y="1014" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_35" value="19. Book (row locked)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1435" y="1048" as="sourcePoint" />
+            <mxPoint x="1185" y="1048" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_36" value="20. Kiểm tra đủ kho → trừ AvailableQuantity, record.AddItem()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="1082" as="sourcePoint" />
+            <mxPoint x="1185" y="1108" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1237" y="1082" />
+              <mxPoint x="1237" y="1108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_39" value="21. BorrowRecords.Add(PENDING), SaveChanges() &amp; Commit()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="1138" as="sourcePoint" />
+            <mxPoint x="1435" y="1138" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_40" value="22. BorrowRecord #id" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1435" y="1166" as="sourcePoint" />
+            <mxPoint x="1185" y="1166" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_41" value="23. BorrowRecord" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1185" y="1200" as="sourcePoint" />
+            <mxPoint x="685" y="1200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_42" value="24. CartService.Clear()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="1234" as="sourcePoint" />
+            <mxPoint x="935" y="1234" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_43" value="25. Redirect /borrows/my-history (Chờ Thủ thư duyệt)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="1268" as="sourcePoint" />
+            <mxPoint x="435" y="1268" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="s3-approve-return" name="3. Duyệt, Từ chối &amp; Trả sách">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1495" pageHeight="1344" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SƠ ĐỒ TUẦN TỰ — DUYỆT PHIẾU, TỪ CHỐI &amp; XÁC NHẬN TRẢ LẺ / TRẢ CẢ PHIẾU" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1435" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_staff" value="Thủ thư / Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="97" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_staff" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="197" y="114" as="sourcePoint" />
+            <mxPoint x="197" y="1319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ctrl" value="ManageBorrowController (/manage/borrows)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="372" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ctrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="114" as="sourcePoint" />
+            <mxPoint x="472" y="1319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_svc" value="BorrowService&#10;(EF Core Transaction)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="647" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_svc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="114" as="sourcePoint" />
+            <mxPoint x="747" y="1319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_brepo" value="AppDbContext&#10;(BorrowRecords)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="922" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_brepo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1022" y="114" as="sourcePoint" />
+            <mxPoint x="1022" y="1319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_krepo" value="AppDbContext.Books&#10;(UPDLOCK, ROWLOCK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_krepo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1297" y="114" as="sourcePoint" />
+            <mxPoint x="1297" y="1319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="frm_39" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="886" width="1184" height="356" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_40" value="&lt;b&gt;alt&lt;/b&gt; [Trả lẻ 1 đầu sách]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="155" y="886" width="176" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_41" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="155" y="1066" as="sourcePoint" />
+            <mxPoint x="1339" y="1066" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_42" value="[else: Trả cả phiếu]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="161" y="1068" width="146" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_26" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="705" y="656" width="634" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_27" value="&lt;b&gt;loop&lt;/b&gt; [Mỗi BorrowItem (BookId tăng dần)]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="705" y="656" width="288" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_11" value="LUỒNG A: DUYỆT PHIẾU ĐẶT MƯỢN (PENDING → BORROWING)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="158" width="1395" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_12" value="1. POST /manage/borrows/{id}/approve" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="197" y="204" as="sourcePoint" />
+            <mxPoint x="472" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" value="2. Approve(recordId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="240" as="sourcePoint" />
+            <mxPoint x="747" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" value="3. GetById(recordId) [Include User, Items.Book]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="276" as="sourcePoint" />
+            <mxPoint x="1022" y="276" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" value="4. BorrowRecord" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1022" y="310" as="sourcePoint" />
+            <mxPoint x="747" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_16" value="5. Kiểm tra Status==PENDING → Status=BORROWING, BorrowDate=Today" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="346" as="sourcePoint" />
+            <mxPoint x="747" y="372" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="799" y="346" />
+              <mxPoint x="799" y="372" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_17" value="6. BorrowRecord" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="396" as="sourcePoint" />
+            <mxPoint x="472" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" value="7. Redirect /manage/borrows (TempData Success)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="430" as="sourcePoint" />
+            <mxPoint x="197" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_19" value="LUỒNG B: TỪ CHỐI PHIẾU ĐẶT MƯỢN (PENDING → REJECTED + HOÀN KHO)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="476" width="1395" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_20" value="8. POST /manage/borrows/{id}/reject (reason)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="197" y="522" as="sourcePoint" />
+            <mxPoint x="472" y="522" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_21" value="9. Reject(recordId, reason)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="558" as="sourcePoint" />
+            <mxPoint x="747" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_22" value="10. BeginTransaction() &amp; GetById(recordId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="594" as="sourcePoint" />
+            <mxPoint x="1022" y="594" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_23" value="11. BorrowRecord" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1022" y="628" as="sourcePoint" />
+            <mxPoint x="747" y="628" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_24" value="12. FindBookForUpdate(item.BookId) [WITH (UPDLOCK, ROWLOCK)]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="690" as="sourcePoint" />
+            <mxPoint x="1297" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" value="13. Book → cộng lại AvailableQuantity" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1297" y="724" as="sourcePoint" />
+            <mxPoint x="747" y="724" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_28" value="14. Status = REJECTED, Note = reason, SaveChanges() &amp; Commit()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="758" as="sourcePoint" />
+            <mxPoint x="747" y="784" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="799" y="758" />
+              <mxPoint x="799" y="784" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_29" value="15. Redirect /manage/borrows (Đã từ chối &amp; hoàn kho)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="806" as="sourcePoint" />
+            <mxPoint x="197" y="806" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_30" value="LUỒNG C: XÁC NHẬN TRẢ LẺ 1 ĐẦU SÁCH / TRẢ CẢ PHIẾU &amp; CHỐT TIỀN PHẠT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="852" width="1395" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_31" value="16. POST /manage/borrows/{id}/items/{itemId}/return" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="197" y="920" as="sourcePoint" />
+            <mxPoint x="472" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_32" value="17. ConfirmReturnItem(recordId, itemId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="956" as="sourcePoint" />
+            <mxPoint x="747" y="956" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_33" value="18. FindBookForUpdate(target.BookId) → cộng AvailableQuantity" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="992" as="sourcePoint" />
+            <mxPoint x="1297" y="992" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_34" value="19. target.Returned=true; Nếu Items.All(Returned) → FinalizeReturn()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="1028" as="sourcePoint" />
+            <mxPoint x="747" y="1054" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="799" y="1028" />
+              <mxPoint x="799" y="1054" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_35" value="20. POST /manage/borrows/{id}/return" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="197" y="1102" as="sourcePoint" />
+            <mxPoint x="472" y="1102" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_36" value="21. ConfirmReturn(recordId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="1138" as="sourcePoint" />
+            <mxPoint x="747" y="1138" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_37" value="22. Khóa UPDLOCK, ROWLOCK &amp; cộng kho mọi BorrowItem chưa trả" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="1174" as="sourcePoint" />
+            <mxPoint x="1297" y="1174" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_38" value="23. FinalizeReturn(): Status=RETURNED, FineAmount = days × 5.000đ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="747" y="1210" as="sourcePoint" />
+            <mxPoint x="747" y="1236" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="799" y="1210" />
+              <mxPoint x="799" y="1236" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_43" value="24. Redirect /manage/borrows (TempData thông báo + tiền phạt)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="472" y="1274" as="sourcePoint" />
+            <mxPoint x="197" y="1274" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="s4-book-cat" name="4. Quản lý Sách &amp; Thể loại">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1590" pageHeight="1304" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SƠ ĐỒ TUẦN TỰ — QUẢN LÝ SÁCH, UPLOAD NHIỀU ẢNH &amp; RÀNG BUỘC XÓA SÁCH / THỂ LOẠI" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1530" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_staff" value="Thủ thư / Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="82" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_staff" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="114" as="sourcePoint" />
+            <mxPoint x="182" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_ctrl" value="ManageBookController /&#10;ManageCategoryController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="327" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_ctrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="114" as="sourcePoint" />
+            <mxPoint x="427" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_svc" value="BookService / CategoryService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="572" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_svc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="114" as="sourcePoint" />
+            <mxPoint x="672" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_file" value="FileStorageService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="817" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_file" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="114" as="sourcePoint" />
+            <mxPoint x="917" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_brepo" value="AppDbContext&#10;(Books &amp; BookImages)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_brepo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="114" as="sourcePoint" />
+            <mxPoint x="1162" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_rrepo" value="AppDbContext&#10;(BorrowItems &amp; Categories)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1307" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_rrepo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="114" as="sourcePoint" />
+            <mxPoint x="1407" y="1279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="frm_37" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="834" width="1309" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_38" value="&lt;b&gt;alt&lt;/b&gt; [exists == true]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="140" y="834" width="160" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_39" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="890" as="sourcePoint" />
+            <mxPoint x="1449" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_40" value="[else: Chưa từng mượn]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="146" y="892" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_24" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="340" width="1064" height="296" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_25" value="&lt;b&gt;alt&lt;/b&gt; [form.TotalQuantity &amp;lt; borrowed]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="140" y="340" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_26" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="396" as="sourcePoint" />
+            <mxPoint x="1204" y="396" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_27" value="[else: Hợp lệ]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="146" y="398" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_21" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="474" width="574" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_22" value="&lt;b&gt;loop&lt;/b&gt; [Từng IFormFile không rỗng]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="630" y="474" width="267" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_11" value="LUỒNG 1: CẬP NHẬT SÁCH &amp; UPLOAD NHIỀU ẢNH (ROLLBACK FILE NẾU LỖI)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="158" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_12" value="1. POST /manage/books/save (BookForm + List&lt;IFormFile&gt;)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="204" as="sourcePoint" />
+            <mxPoint x="427" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" value="2. Update(id, form, imageFiles)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="240" as="sourcePoint" />
+            <mxPoint x="672" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" value="3. GetById(id) [Include Category, Images]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="276" as="sourcePoint" />
+            <mxPoint x="1162" y="276" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" value="4. Book (BorrowedQuantity = Total - Available)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="310" as="sourcePoint" />
+            <mxPoint x="672" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_16" value="5. throw BusinessException (Tổng SL &lt; số đang mượn)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="374" as="sourcePoint" />
+            <mxPoint x="427" y="374" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_17" value="6. AvailableQuantity = total - borrowed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="432" as="sourcePoint" />
+            <mxPoint x="672" y="458" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="724" y="432" />
+              <mxPoint x="724" y="458" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" value="7. StoreImage(file, &quot;books&quot;) [≤ 5MB, image/*]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="508" as="sourcePoint" />
+            <mxPoint x="917" y="508" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_19" value="8. /uploads/books/&lt;guid&gt;.&lt;ext&gt; (lỗi → DeleteQuietly + rollback)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="542" as="sourcePoint" />
+            <mxPoint x="672" y="542" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_20" value="9. BookImages.Add(IsCover = !hasCover) &amp; SaveChanges()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="576" as="sourcePoint" />
+            <mxPoint x="1162" y="576" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_23" value="10. Redirect /manage/books (TempData Success)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="610" as="sourcePoint" />
+            <mxPoint x="182" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_28" value="LUỒNG 2: XÓA SÁCH (RÀNG BUỘC LỊCH SỬ MƯỢN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="654" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_29" value="11. POST /manage/books/{id}/delete" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="700" as="sourcePoint" />
+            <mxPoint x="427" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_30" value="12. Delete(id)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="736" as="sourcePoint" />
+            <mxPoint x="672" y="736" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_31" value="13. BorrowItems.Any(i =&gt; i.BookId == id)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="770" as="sourcePoint" />
+            <mxPoint x="1407" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_32" value="14. bool" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="804" as="sourcePoint" />
+            <mxPoint x="672" y="804" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_33" value="15. throw BusinessException (Không thể xóa sách đã có lịch sử mượn)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="868" as="sourcePoint" />
+            <mxPoint x="427" y="868" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_34" value="16. Books.Remove(book) &amp; SaveChanges() [Cascade xóa BookImage]" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="926" as="sourcePoint" />
+            <mxPoint x="1162" y="926" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_35" value="17. DeleteQuietly(imageUrls)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="960" as="sourcePoint" />
+            <mxPoint x="917" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_36" value="18. Redirect /manage/books (Đã xóa sách)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="994" as="sourcePoint" />
+            <mxPoint x="182" y="994" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_41" value="LUỒNG 3: XÓA THỂ LOẠI (RÀNG BUỘC DANH MỤC SÁCH)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1038" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_42" value="19. POST /manage/categories/{id}/delete" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="1084" as="sourcePoint" />
+            <mxPoint x="427" y="1084" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_43" value="20. Delete(id) → CountBooks(id)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="1118" as="sourcePoint" />
+            <mxPoint x="672" y="1118" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_44" value="21. Books.LongCount(b =&gt; b.CategoryId == id)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="1152" as="sourcePoint" />
+            <mxPoint x="1162" y="1152" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_45" value="22. bookCount (nếu &gt; 0 chặn xóa; = 0 xóa Category)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="1186" as="sourcePoint" />
+            <mxPoint x="672" y="1186" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_46" value="23. Redirect /manage/categories (TempData Message)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="1220" as="sourcePoint" />
+            <mxPoint x="182" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="s5-report-admin" name="5. Báo cáo Quá hạn &amp; Admin">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1590" pageHeight="1264" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SƠ ĐỒ TUẦN TỰ — BÁO CÁO QUÁ HẠN, ĐỒNG BỘ OVERDUE, DASHBOARD &amp; KHÓA TÀI KHOẢN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontStyle=1;fontSize=15;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1530" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_staff" value="Thủ thư / Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="82" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_staff" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="114" as="sourcePoint" />
+            <mxPoint x="182" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_rctrl" value="ReportController (/manage/reports)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="327" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_rctrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="114" as="sourcePoint" />
+            <mxPoint x="427" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_actrl" value="AdminDashboardCtrl /&#10;AdminUserController" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="572" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_actrl" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="114" as="sourcePoint" />
+            <mxPoint x="672" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_rsvc" value="ReportService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="817" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_rsvc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="114" as="sourcePoint" />
+            <mxPoint x="917" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_usvc" value="UserService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_usvc" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="114" as="sourcePoint" />
+            <mxPoint x="1162" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_repo" value="AppDbContext&#10;(EF Core / SQL Server)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.4;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1307" y="66" width="200" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_line_repo" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#555555;strokeWidth=1.1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="114" as="sourcePoint" />
+            <mxPoint x="1407" y="1239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="frm_37" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=1.1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1006" width="574" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_38" value="&lt;b&gt;alt&lt;/b&gt; [user.Username == currentUsername]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=10;fontFamily=Segoe UI;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1006" width="281" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="div_39" value="" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#444444;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="630" y="1062" as="sourcePoint" />
+            <mxPoint x="1204" y="1062" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dlbl_40" value="[else: Tài khoản khác]" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#000000;fontStyle=2;fontSize=10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="636" y="1064" width="160" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_11" value="LUỒNG 1: XEM DANH SÁCH QUÁ HẠN, ĐỒNG BỘ TRẠNG THÁI &amp; XUẤT CSV" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="158" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_12" value="1. GET /manage/reports/overdue" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="204" as="sourcePoint" />
+            <mxPoint x="427" y="204" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" value="2. FindOverdue() &amp; CountPendingOverdue()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="238" as="sourcePoint" />
+            <mxPoint x="917" y="238" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" value="3. BorrowRecords.Where(BORROWING/OVERDUE &amp;&amp; DueDate &lt; Today)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="272" as="sourcePoint" />
+            <mxPoint x="1407" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" value="4. List&lt;BorrowRecord&gt;" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="306" as="sourcePoint" />
+            <mxPoint x="917" y="306" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_16" value="5. Render OverdueList.cshtml + tổng tiền phạt tạm tính" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="340" as="sourcePoint" />
+            <mxPoint x="182" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_17" value="6. POST /manage/reports/overdue/sync" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="378" as="sourcePoint" />
+            <mxPoint x="427" y="378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" value="7. SyncOverdueStatus()" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="412" as="sourcePoint" />
+            <mxPoint x="917" y="412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_19" value="8. ExecuteUpdate(Status = OVERDUE) WHERE DueDate &lt; Today" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="446" as="sourcePoint" />
+            <mxPoint x="1407" y="446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_20" value="9. updatedCount" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="480" as="sourcePoint" />
+            <mxPoint x="917" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_21" value="10. Redirect /manage/reports/overdue (TempData: Đã cập nhật N phiếu)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="427" y="514" as="sourcePoint" />
+            <mxPoint x="182" y="514" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_22" value="11. GET /manage/reports/overdue/export → CSV UTF-8 BOM" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="552" as="sourcePoint" />
+            <mxPoint x="427" y="552" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_23" value="LUỒNG 2: DASHBOARD THỐNG KÊ &amp; TOP 5 SÁCH (CHỈ Role.ADMIN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="598" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_24" value="12. GET /admin/dashboard" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="644" as="sourcePoint" />
+            <mxPoint x="672" y="644" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" value="13. GetStats() &amp; TopBorrowedBooks(5)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="678" as="sourcePoint" />
+            <mxPoint x="917" y="678" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_26" value="14. Tổng hợp Sách, Phiếu mượn, Tài khoản &amp; GROUP BY Top 5" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="917" y="712" as="sourcePoint" />
+            <mxPoint x="1407" y="712" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_27" value="15. DashboardStats + List&lt;TopBookDto&gt;" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="746" as="sourcePoint" />
+            <mxPoint x="917" y="746" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_28" value="16. Render Views/Admin/Dashboard.cshtml" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="780" as="sourcePoint" />
+            <mxPoint x="182" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sec_29" value="LUỒNG 3: KHÓA / MỞ KHÓA TÀI KHOẢN (CHỈ Role.ADMIN)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontStyle=1;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="828" width="1490" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_30" value="17. POST /admin/users/{id}/toggle-lock" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="182" y="874" as="sourcePoint" />
+            <mxPoint x="672" y="874" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_31" value="18. ToggleLock(userId, currentUsername)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="908" as="sourcePoint" />
+            <mxPoint x="1162" y="908" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_32" value="19. Users.Find(userId)" style="html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="942" as="sourcePoint" />
+            <mxPoint x="1407" y="942" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_33" value="20. User" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="976" as="sourcePoint" />
+            <mxPoint x="1162" y="976" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_34" value="21. throw BusinessException (Không thể tự khóa chính mình)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="1040" as="sourcePoint" />
+            <mxPoint x="672" y="1040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_35" value="22. user.Enabled = !user.Enabled; SaveChanges()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=block;endFill=1;endSize=7;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="1098" as="sourcePoint" />
+            <mxPoint x="1162" y="1124" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1214" y="1098" />
+              <mxPoint x="1214" y="1124" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_36" value="23. User đã cập nhật" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1162" y="1146" as="sourcePoint" />
+            <mxPoint x="672" y="1146" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_41" value="24. Redirect /admin/users (TempData Message)" style="html=1;strokeColor=#000000;strokeWidth=1.1;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontColor=#000000;fontSize=11;fontFamily=Segoe UI;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="672" y="1180" as="sourcePoint" />
+            <mxPoint x="182" y="1180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

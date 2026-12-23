@@ -1,0 +1,126 @@
+@using System.Globalization
+@model ManageProfileViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Hồ sơ nhân sự - Thư viện VNUA";
+
+    bool HasError(string key) => ViewData.ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0;
+    string? FirstError(string key) => ViewData.ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0
+        ? entry.Errors[0].ErrorMessage
+        : null;
+}
+<section>
+    <h3 class="page-title mb-4"><i class="bi bi-person-badge"></i> Hồ sơ cá nhân</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-2">
+                        @if (Model.Account.AvatarUrl != null)
+                        {
+                            <img id="avatarPreview"
+                                 src="@Model.Account.AvatarUrl"
+                                 alt="Avatar" class="avatar-lg">
+                        }
+                        else
+                        {
+                            <span id="avatarPlaceholder"
+                                  class="avatar-lg avatar-fallback fs-1">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+                        }
+                    </div>
+                    <h5 class="mt-2 mb-0">@Model.Account.FullName</h5>
+                    <div class="text-muted">@("@" + Model.Account.Username)</div>
+                    <span class="badge bg-primary mt-2">@Model.Account.Role.Label()</span>
+                    <hr>
+                    <div class="small text-muted">
+                        Ngày tạo: <span>@Model.Account.CreatedAt.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Cập nhật thông tin &amp; Ảnh đại diện</h5>
+                    <form action="/manage/profile" method="post" enctype="multipart/form-data" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label">Tên đăng nhập</label>
+                            <input type="text" class="form-control" value="@Model.Account.Username" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh đại diện mới (JPG, PNG, WEBP — tối đa 5MB)</label>
+                            <input type="file" name="avatarFile" id="avatarInput" accept="image/*" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" id="fullName" name="FullName" value="@Model.Form.FullName"
+                                   class="form-control @(HasError(nameof(ProfileForm.FullName)) ? "is-invalid" : "")">
+                            <div class="invalid-feedback">@FirstError(nameof(ProfileForm.FullName))</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" id="phone" name="Phone" value="@Model.Form.Phone"
+                                   class="form-control @(HasError(nameof(ProfileForm.Phone)) ? "is-invalid" : "")">
+                            <div class="invalid-feedback">@FirstError(nameof(ProfileForm.Phone))</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Lưu thay đổi</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title mb-3"><i class="bi bi-key me-1"></i> Đổi mật khẩu</h5>
+                    <form action="/manage/profile/password" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu hiện tại <span class="text-danger">*</span></label>
+                            <input type="password" id="currentPassword" name="CurrentPassword"
+                                   class="form-control @(HasError(nameof(ChangePasswordForm.CurrentPassword)) ? "is-invalid" : "")">
+                            <div class="invalid-feedback">@FirstError(nameof(ChangePasswordForm.CurrentPassword))</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mật khẩu mới <span class="text-danger">*</span></label>
+                                <input type="password" id="newPassword" name="NewPassword"
+                                       class="form-control @(HasError(nameof(ChangePasswordForm.NewPassword)) ? "is-invalid" : "")">
+                                <div class="invalid-feedback">@FirstError(nameof(ChangePasswordForm.NewPassword))</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nhập lại mật khẩu mới <span class="text-danger">*</span></label>
+                                <input type="password" id="confirmNewPassword" name="ConfirmNewPassword"
+                                       class="form-control @(HasError(nameof(ChangePasswordForm.ConfirmNewPassword)) ? "is-invalid" : "")">
+                                <div class="invalid-feedback">@FirstError(nameof(ChangePasswordForm.ConfirmNewPassword))</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-shield-check"></i> Đổi mật khẩu</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('avatarInput')?.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            let img = document.getElementById('avatarPreview');
+            const placeholder = document.getElementById('avatarPlaceholder');
+            if (!img && placeholder) {
+                img = document.createElement('img');
+                img.id = 'avatarPreview';
+                img.className = 'avatar-lg';
+                placeholder.replaceWith(img);
+            }
+            if (img) img.src = url;
+        });
+    </script>
+}

@@ -1,0 +1,165 @@
+﻿@using System.Globalization
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    // Dữ liệu toàn cục do GlobalViewDataFilter cấp (xem PORTING_NOTES.md)
+    var uri = ViewData["CurrentUri"] as string ?? "";
+    var currentUser = ViewData["CurrentUser"] as User;
+    var cartItemCount = ViewData["CartItemCount"] as int? ?? 0;
+    var isUser = User.IsInRole("USER");
+    var successMessage = TempData["successMessage"] as string ?? ViewData["successMessage"] as string;
+    var errorMessage = TempData["errorMessage"] as string ?? ViewData["errorMessage"] as string;
+    var csrfToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="@csrfToken">
+    <title>@(ViewData["Title"] ?? "Thư viện VNUA")</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="/">
+            <i class="bi bi-book-half me-1"></i> Thư viện VNUA
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                @if (isUser)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link @(uri.StartsWith("/borrows/cart") ? "active" : "")" href="/borrows/cart">
+                            <i class="bi bi-bag-plus"></i> Giỏ mượn
+                            <span id="cartBadge" class="badge bg-warning text-dark ms-1 @(cartItemCount == 0 ? "d-none" : "")">@cartItemCount</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+                            @if (currentUser?.AvatarUrl != null)
+                            {
+                                <img src="@currentUser.AvatarUrl" alt="Avatar" class="avatar-xs">
+                            }
+                            else
+                            {
+                                <i class="bi bi-person-circle fs-5"></i>
+                            }
+                            <span>@(currentUser != null ? currentUser.FullName : User.Identity?.Name)</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile"><i class="bi bi-person me-1"></i> Thông tin cá nhân</a></li>
+                            <li><a class="dropdown-item" href="/borrows/my-history"><i class="bi bi-clock-history me-1"></i> Lịch sử mượn trả</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="px-3">
+                                    <button type="submit" class="btn btn-link text-danger p-0 text-decoration-none">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm" href="/register">Đăng ký</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-1"></i> <span>@successMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-octagon-fill me-1"></i> <span>@errorMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @RenderBody()
+</main>
+
+<footer class="border-top py-3 text-center text-muted small bg-white">
+    Thư viện VNUA &middot; Cổng tra cứu Độc giả
+</footer>
+
+<!-- Toast thông báo cho các thao tác Ajax (thêm giỏ mượn không reload trang) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="ajaxToast" class="toast align-items-center border-0 text-white bg-success" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="ajaxToastBody">OK</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+
+    document.querySelectorAll('form[data-confirm]').forEach(f =>
+        f.addEventListener('submit', e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
+
+    function showToast(message, isError) {
+        const el = document.getElementById('ajaxToast');
+        const body = document.getElementById('ajaxToastBody');
+        if (!el || !body) return;
+        el.classList.toggle('bg-danger', !!isError);
+        el.classList.toggle('bg-success', !isError);
+        body.textContent = message;
+        bootstrap.Toast.getOrCreateInstance(el, { delay: 2500 }).show();
+    }
+
+    // Ajax: thêm sách vào Giỏ mượn không reload trang (POST /api/cart/add, gửi kèm CSRF header)
+    document.querySelectorAll('form.ajax-add-cart-form').forEach(form => {
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            try {
+                const res = await fetch('/api/cart/add', {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'RequestVerificationToken': csrfToken }
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    const badge = document.getElementById('cartBadge');
+                    if (badge) {
+                        badge.textContent = data.cartCount;
+                        badge.classList.remove('d-none');
+                    }
+                    showToast(data.message, false);
+                } else {
+                    showToast(data.message || 'Không thể thêm vào giỏ mượn', true);
+                }
+            } catch (err) {
+                form.submit();
+            }
+        });
+    });
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
